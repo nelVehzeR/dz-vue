@@ -1,7 +1,16 @@
 <script setup>
+import {ref} from "vue";
 import Button from "./components/Button.vue";
 import Score from "./components/Score.vue";
 import Card from "./components/Card.vue";
+
+const score = ref(100);
+const card_data = ref({
+	word: "armour-piercer",
+	translation: "бронебойщик",
+	state: "opened",
+	status: "pending"
+}); 
 </script>
 
 <template>
@@ -12,6 +21,7 @@ import Card from "./components/Card.vue";
 	<main class="main">
 		<Button>Начать игру</Button>
 	</main>
+	<Card/>
 </template>
 
 <style scoped>
