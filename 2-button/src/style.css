@@ -1,0 +1,22 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+:root {
+  line-height: 1.5;
+  font-weight: 400;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --primary-txt-color: #222222;
+  --secondary-txt-color: #FFFFFF;
+  --primary-color: #008BFE;
+  --secondary-color: #CCE8FF;
+  --success-color: #09BB00;
+  --failure-color: #D00303;
+  --card-bg-color: #FFFFFF;
+  --card-border-color: #CCE8FF;
+
+  --main-font: "Roboto", sans-serif;
+}
