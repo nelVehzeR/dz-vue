@@ -5,23 +5,32 @@ import Score from "./components/Score.vue";
 import Card from "./components/Card.vue";
 
 const score = ref(100);
-const card_data = ref({
-	word: "armour-piercer",
-	translation: "бронебойщик",
-	state: "opened",
-	status: "pending"
-}); 
+const cards = ref([
+	{word: "armour-piercer", translation: "бронебойщик", state: "closed", status: "pending"},
+	{word: "car", translation: "машина", state: "opened", status: "pending"},
+	{word: "alarm", translation: "тревога", state: "opened", status: "success"},
+	{word: "carrot", translation: "морковь", state: "opened", status: "fail"}
+]); 
 </script>
 
 <template>
 	<header>
 		<div class="logo-title">Запомни слово</div>
-		<Score points="100"/>
+		<Score points=100 />
 	</header>
 	<main class="main">
 		<Button>Начать игру</Button>
 	</main>
-	<Card/>
+	<div class="card-plate">
+		<Card v-for="(card, index) in cards"
+			:key="card.word"
+			:num="index + 1"
+			:word="card.word"
+			:translation="card.translation"
+			:state="card.state"
+			:status="card.status"
+		/>
+	</div>
 </template>
 
 <style scoped>
@@ -40,5 +49,10 @@ const card_data = ref({
 		font-size: 16px;
 		line-height: 24px;
 		text-transform: uppercase;
+	}
+	.card-plate {
+		display: flex;
+		flex-direction: row;
+		gap: 25px;
 	}
 </style>
