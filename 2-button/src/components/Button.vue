@@ -12,6 +12,7 @@
 	border: none;
 	border-radius: 100px;
 	color: var(--secondary-txt-color);
+	cursor: pointer;
 	display: block;
 	font-family: var(--main-font);
 	font-weight: 400;

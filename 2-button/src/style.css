@@ -20,3 +20,14 @@
 
   --main-font: "Roboto", sans-serif;
 }
+
+html, body, #app {
+  display: block;
+  margin: auto;
+  padding: 0;
+}
+
+body {
+  margin: 10px;
+  padding: 0;
+}
