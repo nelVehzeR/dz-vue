@@ -1,12 +1,14 @@
 <script setup>
-import {ref} from "vue";
+import {ref, provide} from "vue";
 import Button from "./components/Button.vue";
 import Score from "./components/Score.vue";
 import CardPlate from "./components/CardPlate.vue";
 
 const API_ENDPOINT = "http://localhost:8080/api";
 
-const score = ref(100);		// Оставшиеся очки.
+const score = ref(0);		// Баллы.
+provide("points", score);
+
 const gameStarted = ref(false);
 
 function startGame() {
@@ -22,7 +24,7 @@ function startGame() {
 		<Score :points=score />
 	</header>
 	<main class="main">
-		<Button @click="startGame()" v-if="!gameStarted">Начать игру</Button>
+		<Button id="start" @click="startGame()" v-if="!gameStarted">Начать игру</Button>
 		<CardPlate :link="API_ENDPOINT" v-if="gameStarted"/>
 	</main>
 </template>
@@ -38,7 +40,6 @@ function startGame() {
 		align-items: center;
 	}
 	.logo-title {
-		font-family: var(--main-font);
 		font-weight: Bold;
 		font-size: 16px;
 		line-height: 24px;
@@ -46,10 +47,14 @@ function startGame() {
 	}
 	.main {
 		display: flex;
-		height: 100%;
+		flex-direction: column;
 	}
 
-	.main .button {
+	.main .button#start {
 		margin: auto;
+		padding: 0;
+		position: absolute;
+		top: 45%;
+		left: 40%;
 	}
 </style>

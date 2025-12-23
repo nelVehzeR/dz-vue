@@ -29,7 +29,6 @@
 		display: flex;
 		align-items: center;
 		justify-items: center;
-		font-family: var(--main-font);
 		font-size: 16px;
 		font-weight: bold;
 		height: auto;

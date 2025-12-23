@@ -1,4 +1,6 @@
 <script setup>
+import {inject, onUpdated, ref} from 'vue';
+
 	const props = defineProps({
 		num: Number,
 		word: String,
@@ -7,33 +9,50 @@
 		status: {type: String, default: 'pending'}
 	});
 
-	let isOpened = props.state == 'opened';
-	let isDone = props.status != 'pending';
-	let isSuccess = props.status == 'success';
+	const emit = defineEmits('flip-card', 'close-card');
 
-	const emit = defineEmits(['flip-card']);
-
-	function flipCard() {
-		emit('flip-card');
+	// Перевернуть карточку
+	const flipCard = () => {
+		emit('flip-card', props.num, props.state === 'closed' ? 'opened' : 'closed');
 	}
+
+	// Завершить карточку
+	function closeCard(result) {
+		points.value = points.value + (result === 'success' ? 10 : -4);
+		points.value = points.value < 0 ? 0 : points.value;
+		
+		emit('close-card', props.num, props.status = result);
+	}
+
+	let isOpened = ref(false);			// Карточка открыта?
+	let isDone = ref(false);			//	Карточка завершена?
+	let isSuccess = ref(false);		// Карточка отгадана?
+
+	const points = inject("points");
+
+	onUpdated(() => {
+		isOpened.value = props.state == 'opened';
+		isDone.value = props.status != 'pending';
+		isSuccess.value = props.status == 'success';
+	});
 </script>
 
 <template>
 	<div class="card-outer">
 		<div class="card-num">
-			<span>{{ props.num }}</span>
+			<span>{{ props.num + 1 }}</span>
 		</div>
 		<div class="card-result" v-show="isDone">
 			<img v-show="isSuccess" id="result-icon" src="./img/svg/check.svg" />
 			<img v-show="!isSuccess" id="result-icon" src="./img/svg/cancel.svg" />
 		</div>
 		<div class="card-action" v-show="!isOpened">
-			<button @click="flipCard()">перевернуть</button>
+			<button @click="flipCard">перевернуть</button>
 		</div>
 		<div class="card-rating" v-show="isOpened">
 			<div class="rate-variants" v-show="!isDone">
-				<button id="success"><img src="./img/svg/check.svg" /></button>
-				<button id="fail"><img src="./img/svg/cancel.svg" /></button>
+				<button id="success" @click="closeCard('success')"><img src="./img/svg/check.svg" /></button>
+				<button id="fail" @click="closeCard('fail')"><img src="./img/svg/cancel.svg" /></button>
 			</div>
 			<span v-show="isDone">завершено</span>
 		</div>
@@ -55,7 +74,6 @@
 		background: var(--card-bg-color);
 		border-radius: 16px;
 		box-shadow: 0 0 16px rgba(0, 0, 0, 0.15);
-		font-family: var(--main-font);
 		font-weight: 400;
 		height: 376px;
 		padding: 0;
@@ -74,6 +92,7 @@
 		font-weight: 400;
 		margin: auto;
 		padding: 0;
+		text-align: center;
 	}
 	.card-num, .card-action,
 	.card-rating, .card-result {
@@ -125,7 +144,6 @@
 	}
 	.card-rating span {
 		background: var(--card-bg-color);
-		font-family: var(--main-font);
 		font-size: 11px;
 		font-weight: 700;
 		left: 80px;

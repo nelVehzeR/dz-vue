@@ -21,6 +21,10 @@
   --main-font: "Roboto", sans-serif;
 }
 
+* {
+  font-family: var(--main-font);
+}
+
 html, body, #app {
   display: block;
   margin: auto;

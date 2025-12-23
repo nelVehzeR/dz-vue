@@ -14,7 +14,6 @@
 	color: var(--secondary-txt-color);
 	cursor: pointer;
 	display: block;
-	font-family: var(--main-font);
 	font-weight: 400;
 	font-style: normal;
 	font-size: 24px;
